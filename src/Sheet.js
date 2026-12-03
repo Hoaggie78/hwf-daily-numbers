@@ -10,7 +10,7 @@ var SETTINGS = [
   ['Where the numbers come from', 'Square', 'Square (connected with an access token) or CSV folder (Square Transactions exports dropped in a Google Drive folder).'],
   ['CSV folder link', '', 'Only for CSV folder: the Google Drive folder link.'],
   ['Square location ID', '', 'Optional. Blank uses your first active Square location.'],
-  ['Run at (hour, 0-23)', 6, 'When the daily run happens, in this spreadsheet\'s time zone (File > Settings).'],
+  ['Run at (hour, 0-23)', 6, 'When the daily run happens (6 = between 6 and 7 a.m.). Uses the time zone in Extensions > Apps Script > Project Settings. Run Set up again after changing it.'],
 ];
 
 function onOpen() {

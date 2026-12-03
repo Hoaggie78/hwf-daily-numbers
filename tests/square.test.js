@@ -111,3 +111,23 @@ test('sandbox tokens go to the sandbox host when SQUARE_SANDBOX is yes', () => {
   ctx.squareDay_('2026-12-02', '');
   assert.ok(calls.every((c) => c.url.startsWith('https://connect.squareupsandbox.com/')));
 });
+
+test('the one-file paste version (dist/DailyNumbers.gs) is up to date and works the same', () => {
+  const { bundle } = require('../tools/bundle.js');
+  const file = path.join(__dirname, '..', 'dist', 'DailyNumbers.gs');
+  assert.equal(fs.readFileSync(file, 'utf8'), bundle(), 'run npm run bundle');
+  const calls = [];
+  const ctx = {
+    console: { warn() {}, log() {} },
+    UrlFetchApp: { fetch(url, opts) { calls.push(url); const data = url.endsWith('/v2/locations') ? LOCATIONS[1] : { orders: [{ line_items: [{ name: 'Latte', quantity: '1', gross_sales_money: usd(575) }] }] }; return { getResponseCode: () => 200, getContentText: () => JSON.stringify(data) }; } },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k === 'SQUARE_TOKEN' ? 't' : null) }) },
+    Session: { getScriptTimeZone: () => 'America/Los_Angeles' },
+    Utilities: { formatDate: () => '-08:00' },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: 'DailyNumbers.gs' });
+  for (const fn of ['onOpen', 'setUp', 'connectSquare', 'runDaily', 'backfill30', 'importCsvFolder', 'loadSampleData', 'turnOff']) {
+    assert.equal(typeof ctx[fn], 'function', fn + ' is in the menu file');
+  }
+  assert.equal(ctx.squareDay_('2026-12-02', '').day.gross, 575);
+});

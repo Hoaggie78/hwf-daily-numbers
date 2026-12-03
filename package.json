@@ -5,7 +5,8 @@
   "description": "Hoagie Work Force demo: a Google Sheet that records yesterday's Square sales every morning.",
   "scripts": {
     "test": "node --test tests/",
-    "sample-csv": "node tools/make_sample_csv.js"
+    "sample-csv": "node tools/make_sample_csv.js",
+    "bundle": "node tools/bundle.js"
   },
   "license": "UNLICENSED"
 }
