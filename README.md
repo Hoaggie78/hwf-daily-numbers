@@ -140,7 +140,7 @@ You don't need to know how to code. Every step below says exactly what to click.
 3. Google asks for permission. This is normal, because it's a script you added yourself:
    1. A box says **Authorisation required**. Click **OK** and pick your Google account.
    2. You may see **"Google hasn't verified this app."** That's expected: the "app" is the script in your own sheet, and only Google-published apps are verified. Click **Advanced**, then **Go to Daily Numbers (unsafe)**.
-   3. Read the list of permissions (see [section 10](#10-safety-and-privacy) for what each one is for) and click **Allow**.
+   3. Google lists what the script can do, each with a tick box. Tick **Select all**, then click **Continue**. (See [section 10](#10-safety-and-privacy) for what each one is for. If you don't tick them, Google says access was denied; just run **Set up (first time)** again.)
 4. You may need to click **Daily Numbers > Set up (first time)** a second time after allowing. When it's done, a message says **"Set up."** and you'll see the **Settings**, **Daily**, **Today** and **Monthly** tabs.
 
 **Just want to look first?** Click **Daily Numbers > Load sample data (demo)**. It fills 60 days of a made-up café so you can see the Today and Monthly tabs. When you're ready for your own numbers, connect your sales (next section) and use **Fill in the last 30 days**, which replaces the sample days with real ones.
@@ -276,10 +276,17 @@ Not in this free version. A text message is a common add-on in the done-for-you 
 - **The Square token isn't in the sheet.** It's in the script's private storage (Script Properties). It's still visible to anyone you share the sheet with as **Editor**, so share as **Viewer** when you can.
 - **Why Google says "unverified":** Google only verifies apps that are published for the public. A script you paste into your own sheet is never verified, so Google warns you. You can read every line of it in [`dist/DailyNumbers.gs`](dist/DailyNumbers.gs).
 
-What each permission on Google's screen is for (the exact wording can vary a little):
+What each permission on Google's screen is for (Google shows them as tick boxes: tick **Select all**, then **Continue**; if you leave boxes unticked the script can't run):
 
 | Google says | Why Daily Numbers needs it |
 |---|---|
+| See and download all your Google Drive files | Only for the CSV folder option, to **read** the Square exports you drop in. It can't change or delete anything in your Drive. |
+| View and manage spreadsheets that this application has been installed in | To write the Daily, Today and Monthly tabs, in this sheet only. |
+| Connect to an external service | To read your sales from Square. |
+| Send email as you | The morning summary, sent from your own Gmail. |
+| Allow this application to run when you are not present | The 6 a.m. daily run. |
+
+---|---|
 | See, edit, create and delete your spreadsheets (or "this spreadsheet only") | To write the Daily, Today and Monthly tabs. The script is marked to use only the sheet it's in. |
 | Connect to an external service | To read your sales from Square. |
 | Allow this application to run when you are not present | The 6 a.m. daily run. |
