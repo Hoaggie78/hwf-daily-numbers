@@ -24,6 +24,8 @@ A free Google Sheet for cafés, restaurants, taprooms, food trucks and shops tha
 12. [Want it done for you?](#12-want-it-done-for-you)
 13. [For builders](#13-for-builders)
 
+Also: [Ask Claude or ChatGPT for help](#ask-claude-or-chatgpt-for-help)
+
 ---
 
 ## 1. The problem this fixes
@@ -136,7 +138,7 @@ You don't need to know how to code. Every step below says exactly what to click.
 1. **Reload the sheet** (press **F5**, or the reload button in your browser). After a few seconds a new menu called **Daily Numbers** appears next to **Help**.
 2. Click **Daily Numbers**, then **Set up (first time)**.
 3. Google asks for permission. This is normal, because it's a script you added yourself:
-   1. Click **Continue** (or **Review permissions**) and pick your Google account.
+   1. A box says **Authorisation required**. Click **OK** and pick your Google account.
    2. You may see **"Google hasn't verified this app."** That's expected: the "app" is the script in your own sheet, and only Google-published apps are verified. Click **Advanced**, then **Go to Daily Numbers (unsafe)**.
    3. Read the list of permissions (see [section 10](#10-safety-and-privacy) for what each one is for) and click **Allow**.
 4. You may need to click **Daily Numbers > Set up (first time)** a second time after allowing. When it's done, a message says **"Set up."** and you'll see the **Settings**, **Daily**, **Today** and **Monthly** tabs.
@@ -167,9 +169,9 @@ Pick **one** option.
 You make a "key" in Square that lets your sheet read your sales. Square calls it an **access token**.
 
 1. Go to **[developer.squareup.com/apps](https://developer.squareup.com/apps)** and **sign in with your normal Square login** (the account owner's).
-2. Click **+** (or **Create your first application**). Name it **Daily Numbers** and click **Save**. You don't need to fill in anything else.
+2. Click the big **+** box. Name it **Daily Numbers**, tick **I agree to the Square Developer Terms of Service**, and click **Next**. On the next two questions ("What will you build first?" and "Find your audience") click **Skip**.
 3. Open the app. At the top, make sure the switch says **Production**, not **Sandbox**.
-4. Click **Credentials** on the left. Under **Production Access token**, click **Show**, then **copy** the long code (it starts with `EAAA`).
+4. Click **Credentials** on the left. Next to **Production Access token**, click the **copy icon** (two squares). The token is copied; you won't see it on screen.
 5. Back in your sheet, click **Daily Numbers > Connect Square…**, paste the token and click **OK**.
 6. You should see **"Connected to Square location "…""**. If you see an error, check [section 8](#8-if-something-goes-wrong).
 7. Click **Daily Numbers > Run now for yesterday**. Yesterday's row appears on the **Daily** tab, and the email goes out if you set one.
@@ -298,6 +300,12 @@ What each permission on Google's screen is for (the exact wording can vary a lit
 | **Apps Script** | Google's built-in way to add automation to a Sheet. Free, and comes with every Google account. |
 | **CSV** | A plain spreadsheet file. Square's **Export** button makes one. |
 | **Trigger** | The Apps Script setting that runs the sheet every morning. |
+
+---
+
+## Ask Claude or ChatGPT for help
+
+Stuck, or want your numbers explained? Add the free **Daily Numbers helper** to Claude or ChatGPT. It walks you through setup one step at a time, reads error messages, and explains what changed since last week. Two-minute instructions: **[ai/README.md](ai/README.md)**.
 
 ---
 

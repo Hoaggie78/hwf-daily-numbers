@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test tests/",
     "sample-csv": "node tools/make_sample_csv.js",
-    "bundle": "node tools/bundle.js"
+    "bundle": "node tools/bundle.js",
+    "build-ai": "node tools/build_ai.js"
   },
   "license": "MIT"
 }

@@ -181,3 +181,15 @@ test('the sample CSV reads back to the same day totals as the sample data', () =
     }
   });
 });
+
+test('the ChatGPT instructions match the Claude skill, and the skill zip exists', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ai = require('../tools/build_ai.js');
+  const root = path.join(__dirname, '..');
+  const skill = fs.readFileSync(path.join(root, 'ai', 'claude', ai.name, 'SKILL.md'), 'utf8');
+  assert.match(skill, /^---\nname: [a-z0-9-]+\ndescription: .{40,1024}\n---\n/, 'skill frontmatter');
+  assert.equal(fs.readFileSync(path.join(root, 'ai', 'chatgpt', 'instructions.md'), 'utf8'), ai.gptInstructions(), 'run npm run build-ai');
+  assert.ok(ai.gptInstructions().length < 8000, 'ChatGPT instructions are limited to 8,000 characters');
+  assert.ok(fs.existsSync(path.join(root, 'dist', ai.name + '-claude-skill.zip')));
+});
