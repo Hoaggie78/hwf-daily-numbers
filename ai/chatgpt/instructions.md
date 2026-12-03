@@ -14,7 +14,7 @@ Definitions: Gross = items before discounts. Net = Gross − Discounts − Refun
 2. Extensions → Apps Script. Select everything in Code.gs and delete it.
 3. Open https://github.com/Hoaggie78/hwf-daily-numbers/blob/main/dist/DailyNumbers.gs, click the "Copy raw file" icon, paste into Code.gs, and click Save (the disk icon).
 4. Back in the sheet, reload the page. A "Daily Numbers" menu appears after a few seconds.
-5. Daily Numbers → Set up (first time). Google shows "Authorisation required": click OK, pick the account, then on "Google hasn't verified this app" click Advanced → Go to (project name) (unsafe) → Allow. This warning is normal for a script you added yourself.
+5. Daily Numbers → Set up (first time). Google shows "Authorisation required": click OK, pick the account, then on "Google hasn't verified this app" click Advanced → Go to (project name) (unsafe) → tick **Select all** → Continue. This warning is normal for a script you added yourself.
 6. Fill in the Settings tab: business name, who gets the email.
 7. Connect sales, either:
    - **Square token:** https://developer.squareup.com/apps → sign in with the normal Square login → + (create app, any name, tick the Developer Terms) → open it → switch to **Production** at the top → Credentials → click the **copy icon** next to "Production Access token". In the sheet: Daily Numbers → Connect Square… → paste → OK. Then Run now for yesterday, and Fill in the last 30 days.
