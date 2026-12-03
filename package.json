@@ -8,5 +8,5 @@
     "sample-csv": "node tools/make_sample_csv.js",
     "bundle": "node tools/bundle.js"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

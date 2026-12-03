@@ -345,4 +345,4 @@ Issues and pull requests are welcome.
 
 ## License
 
-To be added.
+[MIT](LICENSE): free for anyone to use, change and share, including in a business.
