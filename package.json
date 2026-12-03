@@ -1,0 +1,11 @@
+{
+  "name": "hwf-daily-numbers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hoagie Work Force demo: a Google Sheet that records yesterday's Square sales every morning.",
+  "scripts": {
+    "test": "node --test tests/",
+    "sample-csv": "node tools/make_sample_csv.js"
+  },
+  "license": "UNLICENSED"
+}
